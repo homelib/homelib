@@ -6,6 +6,7 @@ import {setupBathroomVentilation} from './@bathroom-ventilation.js';
 import {setupDehumidifierWaterTankReminder} from './@dehumidifier-water-tank-reminder.js';
 import {setupDoorLock} from './@door-lock.js';
 import {setupMotionActivatedLighting} from './@motion-activated-lighting.js';
+import {setupPetFeederReminder} from './@pet-feeder-reminder.js';
 import {setupTemperatureHumidityControl} from './@temperature-humidity-control.js';
 
 $xiaomi('美岸');
@@ -79,6 +80,12 @@ setupBathroomVentilation(美岸.卫生间.灯, 美岸.卫生间.浴霸);
 setupDehumidifierWaterTankReminder({
   lights: [美岸.客厅.大灯, 美岸.客厅.小灯],
   dehumidifier: 美岸.客厅.除湿机,
+  speaker: 美岸.客厅.小爱音箱,
+});
+
+setupPetFeederReminder({
+  lights: [美岸.客厅.大灯, 美岸.客厅.小灯],
+  feeder: 美岸.客厅.宠物喂食器,
   speaker: 美岸.客厅.小爱音箱,
 });
 

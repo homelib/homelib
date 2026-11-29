@@ -1,10 +1,5 @@
-import {
-  type Dehumidifier,
-  type Light,
-  type SmartSpeaker,
-  autorun,
-} from '@homelib/core';
-import {createHeartbeat} from '@homelib/utils';
+import {type Dehumidifier, type Light, type SmartSpeaker} from '@homelib/core';
+import {createHeartbeat, whenever} from '@homelib/utils';
 import ms from 'ms';
 
 export function setupDehumidifierWaterTankReminder({
@@ -18,11 +13,7 @@ export function setupDehumidifierWaterTankReminder({
 }): void {
   const heartbeat = createHeartbeat(ms('15m'));
 
-  autorun(() => {
-    if (!dehumidifier.ready || !speaker.ready) {
-      return;
-    }
-
+  whenever(() => dehumidifier.ready && speaker.ready).autorun(() => {
     // 多组灯（大概是大小灯）任意未开，说明客厅大概没人（单开一般是留灯），不提醒。
     if (lights.some(light => !light.on)) {
       return;
